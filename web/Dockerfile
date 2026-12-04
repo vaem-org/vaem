@@ -16,7 +16,7 @@ ENV NUXT_APP_BASE_URL=/embed/
 RUN pnpm install && pnpm generate
 
 RUN mkdir -p /build/admin-ui && \
-    wget -q -O - 'https://github.com/vaem-org/admin-ui/tarball/f2a99df1e5edc6a632f05e87bcbdc12c46177aed' | \
+    wget -q -O - 'https://github.com/vaem-org/admin-ui/tarball/706e44330ec05884467023b77a41ef9eea5cde49' | \
     tar zxv -C /build/admin-ui --strip-components=1
 
 WORKDIR /build/admin-ui
