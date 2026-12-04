@@ -30,5 +30,6 @@ ADD ./nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=build /build/admin-ui/dist /usr/share/nginx/html/admin
 COPY --from=build /build/embed-ui/dist /usr/share/nginx/html/embed
+COPY --from=build /build/admin-ui/public/favicon.ico /build/admin-ui/public/favicon.svg /build/admin-ui/public/apple-touch-icon.png /usr/share/nginx/html/
 
 ADD ./update-variables.sh /docker-entrypoint.d/update-variables.sh
