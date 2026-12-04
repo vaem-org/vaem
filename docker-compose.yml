@@ -30,6 +30,8 @@ services:
       - asset-manager
     platform: linux/amd64
     image: vaem/web
+    env_file:
+      - .env
     environment:
       - "NUXT_PUBLIC_API_URL=${BASE}/api/"
       - "NUXT_PUBLIC_EMBED_URL=${BASE}/embed/"
