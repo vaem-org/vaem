@@ -1,4 +1,4 @@
-FROM node:26.14.0-alpine AS build
+FROM node:26.15.1-alpine AS build
 
 RUN npm i -g corepack && corepack enable
 
@@ -16,7 +16,7 @@ ENV NUXT_APP_BASE_URL=/embed/
 RUN pnpm install && pnpm generate
 
 RUN mkdir -p /build/admin-ui && \
-    wget -q -O - 'https://github.com/vaem-org/admin-ui/tarball/0a29cf423ea12e8a6e74f36dd0c655780700f27e' | \
+    wget -q -O - 'https://github.com/vaem-org/admin-ui/tarball/af1910480266f2acd59070bd3837afb0cf5dad69' | \
     tar zxv -C /build/admin-ui --strip-components=1
 
 WORKDIR /build/admin-ui
